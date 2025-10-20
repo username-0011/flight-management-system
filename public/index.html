@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>Flights</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#flights" class="nav-link">All Flights</a>
+                <a href="#add-flight" class="nav-link">Add Flight</a>
+                <a href="#search" class="nav-link">Search</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Flight Manager</h1>
+            <p>Simple flight management - add, edit, and search flights</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="showSection('flights')">
+                    <i class="fas fa-list"></i> View Flights
+                </button>
+                <button class="btn btn-outline" onclick="showSection('add-flight')">
+                    <i class="fas fa-plus"></i> Add Flight
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Flights Section -->
+    <section id="flights" class="flights-section" style="display: none;">
+        <div class="container">
+            <div class="section-header">
+                <h2>All Flights</h2>
+                <button class="btn btn-primary" onclick="showSection('add-flight')">
+                    <i class="fas fa-plus"></i> Add New Flight
+                </button>
+            </div>
+            <div id="flightsList" class="flights-list">
+                <!-- Flights will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Flight Section -->
+    <section id="add-flight" class="add-flight-section" style="display: none;">
+        <div class="container">
+            <div class="form-container">
+                <h2>Add New Flight</h2>
+                <form id="addFlightForm" class="flight-form">
+                    <div class="form-group">
+                        <label for="name">Flight Name *</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., Flight AA100" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="origin">Origin *</label>
+                            <input type="text" id="origin" name="origin" placeholder="e.g., New York" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">Destination *</label>
+                            <input type="text" id="destination" name="destination" placeholder="e.g., Los Angeles" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Price ($) *</label>
+                        <input type="number" id="price" name="price" min="0" step="0.01" placeholder="e.g., 299.99" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Add Flight
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="clearForm()">
+                            <i class="fas fa-times"></i> Clear
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Flights Section -->
+    <section id="search" class="search-section" style="display: none;">
+        <div class="container">
+            <h2>Search Flights</h2>
+            <div class="search-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="searchOrigin">Origin</label>
+                        <input type="text" id="searchOrigin" placeholder="From city">
+                    </div>
+                    <div class="form-group">
+                        <label for="searchDestination">Destination</label>
+                        <input type="text" id="searchDestination" placeholder="To city">
+                    </div>
+                    <div class="form-group">
+                        <label for="searchName">Flight Name</label>
+                        <input type="text" id="searchName" placeholder="Flight name">
+                    </div>
+                    <button id="searchFlights" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+            <div id="searchResults" class="search-results">
+                <!-- Search results will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Edit Flight Modal -->
+    <div id="editFlightModal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>Edit Flight</h2>
+            <div id="editFlightContent">
+                <!-- Edit form will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification" style="display: none;">
+        <span id="notificationMessage"></span>
+        <button id="closeNotification">&times;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
